@@ -137,12 +137,17 @@
 					type="date"
 					@input="onExpirationChange" />
 
-				<NcCheckboxRadioSwitch v-if="isEmailShare" :checked.sync="writeNoteToRecipientIsChecked">
+				<NcCheckboxRadioSwitch
+					v-if="canWriteNoteToRecipient"
+					:checked.sync="writeNoteToRecipientIsChecked">
 					{{ t('files_sharing', 'Note to recipient') }}
 				</NcCheckboxRadioSwitch>
 
-				<template v-if="writeNoteToRecipientIsChecked && isEmailShare">
-					<textarea :value="mutableShare.note" @input="mutableShare.note = $event.target.value" />
+				<template v-if="canWriteNoteToRecipient && writeNoteToRecipientIsChecked">
+					<textarea
+						:value="mutableShare.note"
+						:aria-label="t('files_sharing', 'Note to recipient')"
+						@input="mutableShare.note = $event.target.value" />
 				</template>
 
 				<DownloadLimit
@@ -394,6 +399,12 @@ export default {
 
 		isEmailShareType() {
 			return this.share ? this.share.type === ShareType.Email : false
+		},
+
+		canWriteNoteToRecipient() {
+			return this.isUserShare
+				|| this.isEmailShare
+				|| this.isMixedShare
 		},
 
 		dateMaxEnforced() {

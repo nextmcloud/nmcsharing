@@ -138,12 +138,12 @@
 					@input="onExpirationDateChange" />
 
 				<NcCheckboxRadioSwitch
-					v-if="isEmailShare || isMixedShare"
+					v-if="canWriteNoteToRecipient"
 					:checked.sync="writeNoteToRecipientIsChecked">
 					{{ t('files_sharing', 'Note to recipient') }}
 				</NcCheckboxRadioSwitch>
 
-				<template v-if="writeNoteToRecipientIsChecked && (isEmailShare || isMixedShare)">
+				<template v-if="canWriteNoteToRecipient && writeNoteToRecipientIsChecked">
 					<textarea
 						:value="mutableShare.note"
 						:aria-label="t('files_sharing', 'Note to recipient')"
@@ -434,6 +434,12 @@ export default {
 			return this.share.shareSet === null
 				|| this.share.shareSet === undefined
 				|| this.share.shareSet === false
+		},
+
+		canWriteNoteToRecipient() {
+			return this.isUserShare
+				|| this.isEmailShare
+				|| this.isMixedShare
 		},
 
 		/**
