@@ -477,7 +477,7 @@ export default {
 				shareType: result.value.shareType,
 				user: result.uuid || result.value.shareWith,
 				isNoUser: result.value.shareType !== this.SHARE_TYPES.User,
-				displayName: result.name || result.label,
+				displayName: result.name?.trim() || result.label?.trim() || result.value.shareWith,
 				subtitle,
 				shareWithDisplayNameUnique: result.shareWithDisplayNameUnique || '',
 				...this.shareTypeToIcon(result.value.shareType),
